@@ -1,6 +1,6 @@
 {
  "note": "関連新着情報の巡回対象リスト。日次の自動収集タスクは national を毎日確認し、local は A→B→C の順に1日1グループずつ巡回する（3日で一巡）。対象を増減したいときはこのファイルを編集する。※list_url は巡回対象を示す台帳であって、そのまま WebFetch するためのものではない（collection_method を必ず読むこと）。",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "collection_method": {
   "primary": "必ず『WebSearch でURLを検索結果に表出させる → そのURLを WebFetch で読む』の順で行う。WebSearch はタイトルとURLしか返さない（本文スニペットなし）ため読み取りには使えず、WebFetch は素性のないURLを拒否する。両方を順に使うこと。",
   "provenance": "【2026-09-14 の無人検証で確定】WebFetch は会話に出ていないURLに許可ダイアログを出し、無人実行では誰も応答しないため約5分待たされたうえで PROVENANCE_REQUIRED で失敗する。WebSearch の検索結果に出たURLは待ちゼロで取得できる。",
@@ -726,7 +726,20 @@
   "meti_403_261128": "【2026-11-28 403の継続確認】www.chusho.meti.go.jp（koukai/hojyokin/kobo.html）は1回試行して HTTP 403 Forbidden のまま。レスポンスボディも返らず未解消。www.meti.go.jp/information/publicoffer/kobo.html と www.enecho.meti.go.jp/appli/public_offer/ も HTTP 403 で、経産省本体・エネ庁の公募一覧は本文取得不可（national B が2回・1回試行）。中小企業庁分はミラサポplus（infomation 一覧の最新掲載2026年11月20日）＋J-Net21 snavi2 一覧＋中小機構各事業サイトで代替し、巡回は成立している。",
   "ai_sentan_setsumeikai_261128": "【2026-11-28 判断を記録】既掲載 tokyo-ai-sentan-ukeire-r8（東京都 AI等先端技術を活用した受入環境高度化支援事業）は申請締切12/11必着が将来のため維持したが、申請要件である個別説明会の予約締切11/27が既に超過している。新規に申請できる状態ではない可能性が高い。12/11 を過ぎれば締切超過で自動的に削除対象になるため、それまで維持する。同種の『説明会参加が必須で説明会の締切が先に来る』制度は、説明会締切の経過を title か summary に反映するか削除するかを次回以降の実行で検討すること。",
   "smrj_saimu_hosho_261128": "【2026-11-28 中小機構 債務保証の採用根拠】smrj.go.jp/sme/funding/guarantee/index.html を親が WebFetch し、取扱い中の11制度のうち『事業適応円滑化債務保証制度』について逐語『産業競争力強化法の改正により事業適応円滑化債務保証制度（国際経済事情激変型）の取扱いを開始』『令和8年11月20日に事業費上昇型が新たに追加となりました。』を確認。対象は『国際経済事情の急激な変動又は事業費上昇に対応するための設備資金が必要な方』で業種・所在地・企業規模の限定記載はなく、計画認定（事業適応計画）は『主務省庁または都道府県にご相談いただきます』。保証割合・限度額・保証料率はページ全体の記載（50％又は30％／最大50億円／有担保年0.5%・無担保年0.6%）を採用し、制度個別の数値は記載がないため title には制度個別の数値として書いていない。受付期間・締切の記載なし＝随時扱い（90日ルールの対象外）。中小機構の報道発表PDF（20261120_press02.pdf）は WebFetch のテキスト抽出が失敗したが、national A が WebFetch のローカル保存ファイルに pdftotext をかけて本文を取得しており、そこにも『事業適応円滑化債務保証制度に、既存の国際経済事情激変型に加え、事業費上昇型を追加しました。』の逐語がある。",
-  "watch_next_261128": "【2026-11-28 次回への申し送り】(1)厚生労働省の報道発表 list_url は houdou_list_202611.html と houdou_list_202612.html の両方を保持済み。12月に入ったら 202612 を主に使うこと。(2)栃木県本体サイトが HTTP 504（tochigi_504_261128 参照）。次回最優先でリトライ。(3)新事業進出・ものづくり商業サービス補助金 第2回（既掲載 shinmono-2）は応募申請受付が令和8年11月30日15:00開始・締切12/25 15:00。省力化投資補助金 一般型 第9回（既掲載 shoryokuka-ippan-9）は申請受付12月1日10:00開始・締切12/24 17:00。いずれも既掲載なので新規追加は不要だが、受付開始後に申請枠や要件の変更告知が出ないか確認すること。(4)省力化投資 一般型の公募要領PDF（shoryokuka.smrj.go.jp/assets/pdf/application_guidelines.pdf）は未取得。既掲載 title の補助率・上限額は過去回の確認値なので、第9回の要領で変更がないか次回確認すると望ましい。(5)厚労省 両立支援等助成金ページ（kodomo/shokuba_kosodate/ryouritsu01/index.html）は本文349,077字のうち10万字以降がbase64画像でお知らせ欄に到達できず、11/18以降の改定有無が未確認。次回は別の入口（mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/shokuba_kosodate/ 配下の個別コースページ）から当たること。(6)SII 省エネ・非化石転換補助金 5次公募（既掲載 sii-shoene-hikaseki-setsubi-5ji / -koujou-5ji）は12/25 17:00必着でこれが最終回の予定。(7)12/18締切の第8期愛知県特別高圧支援金、12/23締切の環境省グリーンスローモビリティ三次公募、12/24〜12/25締切群（省力化第9回・shinmono-2・栃木県DX人材育成・栃木県脱炭素化技術育成・栃木県グリーン成長・栃木県副業兼業・千葉県観光宿泊EV充電など）が12月下旬に集中するため、12/26前後の実行は削除件数が多くなる見込み。(8)11/30締切の項目（mhlw-hatarakikata-jitan-r8・mhlw-kinmukan-interval-r8・mhlw-hatarakikata-gyoshubetsu-r8・yokohama-shokibo-tenpo-kaishu-r8・tokyo-tayo-taikengata-kanko-r8・hitachi-datsutanso-r8・chiba-shogakukin-henkan-r8・tcvb-yado-keieiryoku-r8・tochigi-jigyoshokei-hojo-r8・tochigi-reskilling-soudan-2026・nasu-minkan-teian-seido 第1期）は 2026-12-01 の実行でまとめて削除対象になる。"
+  "watch_next_261128": "【2026-11-28 次回への申し送り】(1)厚生労働省の報道発表 list_url は houdou_list_202611.html と houdou_list_202612.html の両方を保持済み。12月に入ったら 202612 を主に使うこと。(2)栃木県本体サイトが HTTP 504（tochigi_504_261128 参照）。次回最優先でリトライ。(3)新事業進出・ものづくり商業サービス補助金 第2回（既掲載 shinmono-2）は応募申請受付が令和8年11月30日15:00開始・締切12/25 15:00。省力化投資補助金 一般型 第9回（既掲載 shoryokuka-ippan-9）は申請受付12月1日10:00開始・締切12/24 17:00。いずれも既掲載なので新規追加は不要だが、受付開始後に申請枠や要件の変更告知が出ないか確認すること。(4)省力化投資 一般型の公募要領PDF（shoryokuka.smrj.go.jp/assets/pdf/application_guidelines.pdf）は未取得。既掲載 title の補助率・上限額は過去回の確認値なので、第9回の要領で変更がないか次回確認すると望ましい。(5)厚労省 両立支援等助成金ページ（kodomo/shokuba_kosodate/ryouritsu01/index.html）は本文349,077字のうち10万字以降がbase64画像でお知らせ欄に到達できず、11/18以降の改定有無が未確認。次回は別の入口（mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/shokuba_kosodate/ 配下の個別コースページ）から当たること。(6)SII 省エネ・非化石転換補助金 5次公募（既掲載 sii-shoene-hikaseki-setsubi-5ji / -koujou-5ji）は12/25 17:00必着でこれが最終回の予定。(7)12/18締切の第8期愛知県特別高圧支援金、12/23締切の環境省グリーンスローモビリティ三次公募、12/24〜12/25締切群（省力化第9回・shinmono-2・栃木県DX人材育成・栃木県脱炭素化技術育成・栃木県グリーン成長・栃木県副業兼業・千葉県観光宿泊EV充電など）が12月下旬に集中するため、12/26前後の実行は削除件数が多くなる見込み。(8)11/30締切の項目（mhlw-hatarakikata-jitan-r8・mhlw-kinmukan-interval-r8・mhlw-hatarakikata-gyoshubetsu-r8・yokohama-shokibo-tenpo-kaishu-r8・tokyo-tayo-taikengata-kanko-r8・hitachi-datsutanso-r8・chiba-shogakukin-henkan-r8・tcvb-yado-keieiryoku-r8・tochigi-jigyoshokei-hojo-r8・tochigi-reskilling-soudan-2026・nasu-minkan-teian-seido 第1期）は 2026-12-01 の実行でまとめて削除対象になる。",
+  "shosai_261129": "【2026-11-29 実行結果】通算日333÷3=余り0→A_茨城グループ。national 6機関（中小企業庁・中小機構・厚生労働省・観光庁・経産省SII・環境省）＋local A 6機関（茨城県・日立市・つくば市・龍ケ崎市・水戸市・ひたちなか市）の全12機関を巡回し、1機関も省略していない。サブエージェント3体（national A=中小企業庁/中小機構/厚労省、national B=観光庁/経産省SII/環境省、local A=茨城県他6機関）を1回のメッセージで同時起動し、全員の報告を受領してから親が裏取りした。取得成功ページは national A 39（一覧9+12+18）・national B 19・local A 45（一覧20+個別25）＝計103ページ＋親の裏取り4ページ（千葉県ちばワーケーション助成、茨城県中小企業課、経産省公募情報、九州経済産業局）。追加0件＝(a)新規公開分0件・(b)取りこぼし分0件、削除0件、合計345件（345→345）。(a)が0件なのは収集の故障ではない: 12機関すべての一覧ページを取得できており、national A は『厚労省報道発表11月分に助成金の新規公募告知なし／雇用関係助成金一覧の新着は令和8年8月以降更新なし／JEED新着最新は9月30日』、national B は『観光庁 kobo_boshu.html の募集中一覧に11/22以降の新規追加なし／環境省 guide/kobo.html は逐語「現在公募中の案件はありません」／SIIは11/6開始の5次公募が最新』、local A は『茨城県11月報道発表の11/22以降23件に補助金・助成金の公募発表ゼロ／県新着一覧11/22以降6件も該当なし／日立市・つくば市・龍ケ崎市・水戸市・ひたちなか市の新規はすべて予算到達または締切超過』と個別に確認している。11-26（同じA群）も(a)0件であり、令和8年度の省エネ・再エネ・設備投資系補助が10月末〜11月中旬に一斉に締切を迎えたあとの端境期で、次の新規公募は令和8年度補正予算の成立後（年末〜年明け）という11-26の見立てと整合する。なお3体が挙げた候補は national A 10件・national B 6件・local A 15件＝計31件すべてが既掲載だった（URL正規化とページID照合で機械判定）。",
+  "meti_domain_403_261129": "【2026-11-29 重大・経産省ドメインの403が www.meti.go.jp 本体まで拡大】これまで403だったのは www.chusho.meti.go.jp と www.kanto.meti.go.jp だったが、本日 national B が www.meti.go.jp（/information/publicoffer/kobo.html、/kobo_yokoku/index.html、/press/、個別プレス /press/2026/11/20261117004.html）と www.enecho.meti.go.jp（/appli/public_offer/index.html）のすべてで HTTP 403 を報告。親が自分で https://www.meti.go.jp/information/publicoffer/kobo.html を WebFetch して「The server returned HTTP 403 Forbidden.」を確認し、さらに https://www.kyushu.meti.go.jp/support/index.html も同じく403であることを確認した。したがって *.meti.go.jp は www 本体・chusho・kanto・kyushu・enecho すべてが403で、経産省系は実質ドメイン全体が取得不能と扱う。代替経路: 補助金の公募情報は (1) https://sii.or.jp/ 配下の各事業サイト（省エネ・非化石転換、省エネ診断、蓄電システム等）、(2) https://mirasapo-plus.go.jp/（中小企業庁の施策ポータル）、(3) 中小機構の各事業サイト（it-shien / shoryokuka / shinjigyou-monodukuri / seisansei / shinjigyou-shinshutsu / growth-100-oku）、(4) https://j-net21.smrj.go.jp/snavi2/results.php?sort=publish_date_default の一覧。WebSearch はタイトルとURLを返すので、meti.go.jp の案件名だけは検索で把握できるが本文は読めない。毎回1回だけ www.meti.go.jp を試し、通るようになっていればここに追記すること。",
+  "mhlw_202612_404_261129": "【2026-11-29 厚労省の12月分報道発表一覧はまだ無い】https://www.mhlw.go.jp/stf/houdou/houdou_list_202612.html は HTTP 404。親ページ https://www.mhlw.go.jp/stf/houdou/ にも12月分へのリンクが存在しないことを本文で確認済み。したがって12月に入るまで list_url は houdou_list_202611.html を主に使う。12月分が作成されたら 202612 に切り替えること。",
+  "ibaraki_ok_261129": "【2026-11-29 茨城県は正常・障害は再発せず】親が自分で https://www.pref.ibaraki.jp/soshiki/shokorodo/chusho/index.html を WebFetch し、本文冒頭が逐語「ここから本文です。」「中小企業課」「県庁16階東側」で、臨時障害ページの文言（「現在、システム障害のため、茨城県のホームページを臨時のページで表示しています。」）が含まれないことを確認した。中小企業課の新着は11/27「説明会開催情報（大規模小売店舗立地法）」／11/25「届出状況（大規模小売店舗立地法）」／11/11「価格転嫁促進セミナーの開催について」／11/05「茨城県特別高圧受電施設等電気料金支援事業」／10/28「茨城県空き店舗情報局」で、補助金の新規公募はなし。local 担当サブエージェントも県庁系10ページで障害ページが一度も返らなかったと本文逐語引用付きで報告しており、親の確認と一致する。障害からの取り返しは2026-10-27に完了済みで、毎日の復旧確認は不要（ibaraki_fukkyu_kakunin_shuryo_261029 以降の運用を維持）。なお茨城県は「商工労働部」が「産業戦略部」に改称されている（https://www.pref.ibaraki.jp/soshiki/shokorodo/index.html 本文で確認）がURLの shokorodo は不変。",
+  "national_gaigai_261129": "【2026-11-29 national で対象外と確定】(1)厚労省「業務改善助成金 令和8年度」は national_gaigai_261122(2)・261126(4) の判定を維持（申請期間は逐語「令和８年９月１日～申請事業場の都道府県において適用される地域別最低賃金の発効日の前日又は同年11月30日のいずれか早い日」で、拠点8都県の令和8年度発効日を確認できないため締切の成否を断定できない。推測で記載しない）。(2)観光庁「第4回サステナブルな旅アワード」（kobo13_00011.html）は賞金・副賞の記載が本文になく賞金の無い表彰に該当、加えて応募要件が旅行業者または旅行業者との連携による旅行商品販売の取組限定で、締切も11/30 17:00（kankocho_sustainable_tabi_award_gaigai_261125 の判定を維持）。(3)観光庁「令和8年度DMO総合支援のための専門家派遣事業」（kobo04_00061.html）は応募対象者が「登録DMO、候補DMO、地方公共団体」のみで民間中小企業を含まない。(4)環境省「運輸部門等の脱炭素化に向けた先進的システム社会実装促進事業 三次公募」（press_05809.html／12/11まで受付中・補助率1/2以内）は技術実証・社会実装事業で6事業に直接活用できない（natl_b_gaigai_261125(1)・national_gaigai_261126(2) の判定を維持）。(5)中小機構「事業適応円滑化債務保証制度（事業費上昇型）」は補助金ではなく債務保証で、11/20付プレスPDF（qsktgp000000jwn2-att/20261120_press02.pdf）がバイナリのまま返り本文を取得できず申請可否を判断できない（national_gaigai_261121(3)・261126(1)・smrj_saimu_hosho_261128 の判定を維持）。(6)中小機構「令和8年11月20日からの大雪に係る被災中小企業・小規模事業者対策」は被災地限定で、対象地域に拠点8都県が含まれることを確認できない（national_gaigai_261126(3) の判定を維持）。(7)中小機構「令和9年度 中小企業アドバイザー募集」「事業再生プロジェクトマネージャー募集」「活性化協議会サブマネージャー募集」は専門家人材の公募。(8)中小機構「中小企業成長加速化補助金 第3回」は締切11/12超過、「事業承継・M&A補助金 第16次」は締切11/06 17:00超過。(9)SII「令和7年度補正 業務産業用蓄電システム導入支援事業」は逐語「公募は終了しました」（令和8年10月30日）、「令和8年度 省エネルギー設備投資利子補給金」は逐語「新規融資の公募及び交付決定は実施せず」で申請窓口なし。(10)環境省 SHIFT事業は令和8年度公募が8/26正午で締切超過、Scope3省CO2設備投資は11/13締切超過、ペロブスカイト導入支援は一次公募9/30正午で締切超過（二次公募予定ありとの記載があり監視対象）、CCU導入促進は8/7締切超過、低炭素型建材ZEBは5/15締切超過。(11)環境省/HECO「国立公園等利用拠点滞在環境等上質化事業」「国立公園等多言語解説等整備事業」はいずれも2次公募が10/30締切で受付終了（三次公募の告知なし）。(12)JRECO「コールドチェーン脱フロン・脱炭素化推進事業 秋公募」は10/13 17時必着で締切超過。(13)観光庁「省力化投資補助事業（旧 観光地・観光産業における人材不足対策事業）」は令和8年度の計画申請応募が5/29 17:00で終了。",
+  "national_watch_261129": "【2026-11-29 national で未告知・監視中】(1)環境省ペロブスカイト太陽電池 社会実装モデル創出 導入支援事業は一次公募（9/30正午締切）の本文に二次公募予定の記載あり。告知が出たら拾う。(2)環境省/HECO 国立公園等利用拠点滞在環境等上質化事業・多言語解説等整備事業の令和9年度一次公募は、那須（日光国立公園）・河津（富士箱根伊豆国立公園）が対象地域になり得るため年度替わりに要マーク。(3)環境省 SHIFT事業の令和9年度公募（令和8年度は8月締切だったので夏ごろ）。(4)省エネ・非化石転換補助金は逐語「本公募をもって、令和７年度補正省エネ・非化石転換補助金の申請受付を終了する予定です。」（koujou07r/overview5.html）とあり、5次公募（12/25 17時必着）が最終回。次は令和8年度補正予算での新規事業を待つ。(5)デジタル化・AI導入補助金「複数者連携枠」の締切はミラサポplus「2027/1/7」と中小機構スケジュール表「2026-10-30」で記載が食い違う。既掲載 it-shien-fukususha-renkei-2026 は「4次締切 令和9年1/7」としているが、次回どちらが正しいか確認すること。(6)厚労省 両立支援等助成金ページ（kodomo/shokuba_kosodate/ryouritsu01/index.html）は本文34.9万字でお知らせ欄・支給額に到達できず（offset 0/100000/260000 の3回でも不可）。支給額PDF https://www.mhlw.go.jp/content/001716053.pdf もバイナリのまま返り pdftotext 前の保存先が得られなかった。次回はコース別の個別ページ（mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/shokuba_kosodate/ 配下）から当たること。(7)省力化投資 一般型 第9回の申請受付は12/1 10:00開始・締切は中小機構表で「2026年12月下旬（予定）」と未確定。確定日が出たら既掲載 shoryokuka-ippan-9 の title を更新すること。(8)カタログ注文型は逐語「制度改定前の要件が適用されるのは、2026年11月30日（月）10:00までに提出され、不備なく受理された申請に限ります。」＝11/30 10:00が改定前要件の実質期限（既掲載 shoryokuka-catalog-kaitei-261203 に記載済み）。",
+  "local_a_gaigai_261129": "【2026-11-29 local A（茨城）で対象外と確定】受付終了・予算到達: 茨城県いばらきチャレンジ基金事業（一次5/28・二次10/2とも本文に「募集終了」）、令和8年度いばらきフィジカルAIビジネス創出支援事業費補助金（本文に逐語「※公募期間終了」。ただし同ページのコンソーシアム会員募集は既掲載 ibaraki-physical-ai-consortium で有効）、いばらきデザインセレクション2026（応募締切7/31超過・賞金記載なし）、茨城県奨学金返還支援助成金（対象者不在で新規募集停止）、日立市中小企業AIサービス実証支援事業補助金（逐語「※申請受付は終了しました」・期限9/30）、日立市中小企業競争力強化支援／課題解決支援／人的資本経営支援の3補助金（いずれも逐語「※予算に達したため受付を締め切りました。」）、日立市飲食店応援給付金（6/30終了・飲食店限定）、水戸市中小企業振興支援補助金5事業（逐語「【令和8年度の申請額が予算額に達したため、すべての受付を終了しました。】」）、ひたちなか市中小企業事業活性化補助金（逐語「予算枠に達したため、すべての事業において受付を終了いたしました。」）、ひたちなか市創業支援促進事業補助金（タイトルに「【受付終了】」）、ひたちなか市商店街街路灯整備推進事業補助金（タイトルに「（終了しました）」）、龍ケ崎市事業者等物価高騰対策支援金（逐語「※受付終了しました」）。対象者・業種不適合: 龍ケ崎市創業促進事業補助金・水戸市創業期支援補助金・ひたちなか市創業活動支援融資信用保証料補助（いずれも創業者限定）、龍ケ崎市企業立地奨励金（工場の新設増設＝製造業前提）、茨城県中小物流事業者業務効率化補助事業（物流事業者限定）、茨城県令和8年度市町村等に対する助成制度（補助対象者が市町村・一部事務組合）、各市の融資・信用保証制度（補助金・助成金ではない）、日立市原子力発電施設等周辺地域企業立地支援給付金（工場立地前提）、日立市被災事業者再建支援事業費補助金（令和5年台風13号の被災事業者限定）、茨城ものづくり製品・技術カタログ掲載企業募集（製造業限定）、茨城県産業立地セミナー/FOODEX JAPAN 2027ブース設営プロポーザル（県の業務委託先公募）。セミナー・イベント・相談窓口・結果公表: 茨城県の価格転嫁促進セミナー・事業承継バスツアー・事業承継各セミナー・いばらき未来マッチング・技能五輪結果報告・各種試験案内、大規模小売店舗立地法の説明会（11/27）と届出状況（11/25）＝届出手続きの案内、いばらきデザイン力レベルアップ事業（相談窓口）、iis-net のよろず支援拠点セミナー群・JETRO商談会・研修講座、日立市ゼロカーボンアクション表彰（過去対象企業の公表・賞金記載なし）、水戸市の各種セミナー・先端設備等導入計画の認定（税特例の認定手続き）・プレミアム商品券（消費者向け）、ひたちなか市の女性起業家交流会・産業活性化コーディネーター・国制度の単なる案内、龍ケ崎市の企業版ふるさと納税寄附贈呈式（11/25・結果報告）・入札契約結果・暮らし応援商品券（消費者向け）。",
+  "local_a_watch_261129": "【2026-11-29 local A で要確認・監視中】(1)水戸市中小企業振興支援補助金（page/75067.html）は同一ページ内に「全受付終了」と「新製品・新技術開発事業は随時申請受付（4月1日～令和9年1月31日まで）」という矛盾した記載がある。既掲載していないので掲載事故ではないが、次回 A 群の日に商工課（029-232-9185）向けの記載がどう整理されたか確認すること。推測で掲載しない。(2)水戸市テレワーク導入促進補助金（page/78022.html）は HTTP 404。page/51586.html（更新日2023-07-06の古い案内ページ）からリンクされているが遷移先が消滅しており、制度廃止かURL改廃か不明。既掲載なし。(3)つくば市既存商店街等空き店舗活用補助金（既掲載 tsukuba-akitenpo-r8）の補助率・上限額はページ本文ではなく画像で提示されており無人では再確認できない。現 title の数値は過去回の確認値。(4)茨城県報道発表 11/25「令和8年度一般会計予算の補正（専決処分）について」（261125zaisei.pdf）はPDF直リンクで無人取得不可。補助金関連の補正を含むか未確認。(5)茨城県価格交渉サポート補助金（既掲載 ibaraki-kakaku-kosho-support-hojo・12/25締切）は「パートナーシップ構築宣言の登録」と「2027年1月31日までに中小企業診断士の伴走支援を1回以上受けること」が前提条件。締切まで1か月を切っているため早期着手が必要。",
+  "churn_90day_261129": "【2026-11-29 90日ルールと締切判定】345件を python で機械判定（全角数字・令和年号・YYYY年M月D日・YYYY/M/D・YYYY-MM-DD・令和N年M/D・文脈付きの裸のM/D を抽出し、1〜3月のM/Dは2027年と解釈）。削除0件。(A)「抽出した日付がすべて過去かつ通年系の表記なし」3件はいずれも誤検知と確認して残した: tsukuba-business-kakudai-r8 は「補助率5/10」を5月10日と誤読したもので締切は令和9年1月末日、ichinomiya-shogaisha-koyo-shoreikin の2019年11月30日は支給期間の要件文中の日付で本文は「受付終了日の定めはない」かつ追加後42日、mhlw-reskilling-20260803 は本文に「2027年3月末までの時限措置」（「月末」形式で日が無く未抽出）。(B)「終期の手がかり皆無・公開90日超」3件も全件残した: tokyo-nenshunokabe-toppa-r8 は令和8年度の奨励金で本文に「交付申請は年10回の受付回が設定され、2026年10月時点で受付中」とあり年度内扱い、mhlw-hitohenotoushi-r8 は本文に「令和8年度末までの期間限定」と明記（2026-11-12 のユーザー決定でも維持が確定）、chiba-workation-jisshi-kigyo-r8 は親が https://www.pref.chiba.lg.jp/kankou/chiba-workation/jyosei.html を自分で WebFetch し「助成対象期間：実施年度の2月末まで」＝2027-02-28 の終期を確認したため90日ルールの対象外（初出2026-10-27で33日経過しており30日例外には該当しないが、終期の手がかりがあるので対象外）。(C)「通年系の表記があるが抽出最大日付が過去」7件（jeed-judo-homon-kaigo-shokuba-kaijo／tochigi-ecokeeper／tochigi-ev-phv-jyuden-infra-r8／jeed-65sai-muki-tenkan-r8／shimoda-satellite-office-r8／hitachi-jichi-shinko-kinyu／adachi-iso-josei）はいずれも補助率の分数・制度改正日・受付開始日を日付と誤検知したもので、明示締切が切れている項目はなかった。2026-11-12 のユーザー決定どおり、通年・随時・年度内・予算到達まで・◯年度の取組が対象 の記載がある項目は2027-03-31を締切とみなして残し、90日ルールは「受付の終期について本文に何の手がかりも無い項目」だけに限って適用した。",
+  "shimekiri_watch_261129": "【2026-11-29 直近の締切】11/30（月）締切・必着が16件と集中している: shoryokuka-catalog-kaitei-261203（改定前要件は11/30 10:00まで）、chikapa-kaigai-trial-survey-2026、ibaraki-tokubetsu-koatsu-6dan、tokyo-kadai-hanro-r8-2、tcvb-kanko-dx-keieiryoku-r8-2、tochigi-reskilling-soudan-2026、tcvb-projection-mapping-r8-3、tokyo-chuto-kinkyu-r8-2-3、hitachi-datsutanso-r8、chiba-shogakukin-henkan-r8、tochigi-jigyoshokei-hojo-r8、mhlw-hatarakikata-jitan-r8、mhlw-hatarakikata-gyoshubetsu-r8、mhlw-kinmukan-interval-r8、fukuoka-dentokogeihin-miryoku-r8、yokohama-shokibo-tenpo-kaishu-r8、tokyo-tayo-taikengata-kanko-r8、fukuoka-city-shukuhaku-ukeire-r8。したがって12/1の実行では削除が十数件に達する見込み。12/1締切は tokyo-kaigai-shohyo-taisaku-r8・it-shien-security-2026・it-shien-invoice-taiou-2026・it-shien-invoice-denshi-torihiki-2026、12/3は tokyo-openinnovation-facility-r8・mission2026-ibaraki、12/4は chiba-hisai-shokibo-saiken-r8・kanagawa-chingin-up-r8・持続化補助金の様式4発行締切。",
+  "subagent_261129": "【2026-11-29 サブエージェント運用】3体を1回のメッセージで同時起動（national A=中小企業庁/中小機構/厚労省、national B=観光庁/経産省SII/環境省、local A=茨城県/日立市/つくば市/龍ケ崎市/水戸市/ひたちなか市）。所要は national A 約10分・national B 約12分・local A 約12分、ツール使用は54/67/63回。3体とも「WebSearch→WebFetch の順」「list_url をいきなり fetch しない」「curl等の代替取得禁止」「chusho.meti.go.jp は403なので代替経路」「取得できなかったページは正直に報告し、制度名・補助率・上限額・締切を推測で書かない」「取得成功ページは本文冒頭の逐語引用を添える」を明示指示した結果、PROVENANCE_REQUIRED はゼロ件、捏造も発生しなかった（10-18 の捏造事故のような報告はなく、取得失敗は404・403・画像PDF・JS描画として個別に申告されている）。3体が挙げた候補は計31件（national A 10・national B 6・local A 15）で、親が URL 正規化（ホストの www 除去＋パス末尾スラッシュ除去）とページID照合で突き合わせたところ全件が既掲載だった。つくば市の5件は list_url のパスが /jigyosha/shigoto/sangyo/1011810/ 系と /soshikikarasagasu/keizaibusangyoshinkoka/gyomuannai/ 系の2系統あり、既掲載は後者のため単純なURL一致では「未掲載」と誤判定される。ページID（1018201・1011811・1011814・1011815）と制度名で照合して重複と確定した。男性育児休業取得促進奨励金はページIDが 19838 と 16867 で異なるが同一制度（既掲載 tsukuba-dansei-ikukyu-r8 の金額・締切と完全一致）。",
+  "tsukuba_url_2kei_261129": "【2026-11-29 つくば市サイトはURLが2系統ある・重複判定の注意】つくば市の同一制度ページが https://www.city.tsukuba.lg.jp/jigyosha/shigoto/sangyo/1011810/<pageID>.html と https://www.city.tsukuba.lg.jp/soshikikarasagasu/keizaibusangyoshinkoka/gyomuannai/3/2/2/<pageID>.html の2つのパスで提供されている（ページIDは共通）。news.json の既掲載は soshikikarasagasu 系が多いため、サブエージェントが jigyosha 系のURLで報告するとURL単純一致では重複を検出できない。つくば市の候補は必ずパス末尾のページIDで照合すること。",
+  "watch_next_261129": "【2026-11-29 次回への申し送り】(1)*.meti.go.jp がドメイン全体で403（meti_domain_403_261129 参照）。毎回1回だけ www.meti.go.jp/information/publicoffer/kobo.html を試し、通るようになっていればその旨を追記すること。(2)厚労省の12月分報道発表一覧 houdou_list_202612.html は本日時点で404。12月に入ったら作成されているか確認し、あれば list_url の主を 202612 に切り替えること。(3)11/30締切が16件あるため12/1以降の実行は削除が十数件になる見込み（shimekiri_watch_261129 参照）。(4)省力化投資 一般型 第9回の申請受付は12/1 10:00開始。締切が「12月下旬（予定）」のままなので確定日を確認して shoryokuka-ippan-9 の title を更新すること。(5)新事業進出・ものづくり商業サービス補助金 第2回（shinmono-2）は応募申請受付が11/30 15:00開始・締切12/25 15:00。受付開始後に申請枠や要件の変更告知が出ないか確認すること。(6)12/18締切の第8期愛知県特別高圧支援金、12/23締切の環境省グリーンスローモビリティ三次公募、12/24〜12/25締切群（省力化カタログ第9回・shinmono-2・SII省エネ非化石5次・環境省脱炭素ビルリノベ・茨城県価格交渉サポート・栃木県脱炭素化技術育成・栃木県グリーン成長・栃木県副業兼業）が12月下旬に集中する。(7)厚労省 両立支援等助成金の支給額は3回連続で未取得。コース別個別ページから当たること（national_watch_261129(6)）。(8)令和8年度補正予算が成立すると国の新規公募が一斉に出る見込み。年末〜年明けの実行では national の一覧ページを特に丁寧に見ること。"
  },
  "national": [
   {
@@ -758,7 +771,10 @@
     "https://mirasapo-plus.go.jp/subsidy/",
     "https://shoukei-mahojokin.go.jp/r7h/",
     "https://r6.jizokukahojokin.info/sogyo/news_list.php",
-    "https://r6.jizokukahojokin.info/sogyo/doc/r6_koubover9_sogyo4.pdf"
+    "https://r6.jizokukahojokin.info/sogyo/doc/r6_koubover9_sogyo4.pdf",
+    "https://mirasapo-plus.go.jp/subsidy/shoryokuka/",
+    "https://mirasapo-plus.go.jp/subsidy/jizokuka/",
+    "https://mirasapo-plus.go.jp/subsidy/ithojo"
    ]
   },
   {
@@ -853,7 +869,9 @@
     "https://shoryokuka.smrj.go.jp/catalog/schedule/",
     "https://shinjigyou-monodukuri.smrj.go.jp/assets/documents/shinmono_submission_guide_02.pdf",
     "https://www.smrj.go.jp/sme/funding/guarantee/index.html",
-    "https://shinjigyou-monodukuri.smrj.go.jp/news/"
+    "https://shinjigyou-monodukuri.smrj.go.jp/news/",
+    "https://www.smrj.go.jp/sme/consulting/hands-on/",
+    "https://seisansei.smrj.go.jp/subsidy_guide/subsidy_info/laborsaving_subsidy.html"
    ]
   },
   {
@@ -931,7 +949,8 @@
     "https://www.mhlw.go.jp/stf/newpage_58356.html",
     "https://www.jeed.go.jp/elderly/activity/activity02.html",
     "https://www.mhlw.go.jp/stf/houdou/houdou_list_202612.html",
-    "https://www.jeed.go.jp/disability/subsidy/s_koyousoudan_joseikin/sub04_koyousoudan.html"
+    "https://www.jeed.go.jp/disability/subsidy/s_koyousoudan_joseikin/sub04_koyousoudan.html",
+    "https://www.mhlw.go.jp/stf/houdou/"
    ]
   },
   {
@@ -1108,7 +1127,9 @@
     "https://ondankataisaku.env.go.jp/decokatsu/subsidy/r7-r8/",
     "https://www.env.go.jp/press/press_05809.html",
     "https://www.env.go.jp/press/press_05819.html",
-    "https://www.env.go.jp/air/car/transportation/post/R8_01_00002.html"
+    "https://www.env.go.jp/air/car/transportation/post/R8_01_00002.html",
+    "https://www.env.go.jp/earth/ondanka/kojojigyojo.html",
+    "https://bl-renos.jp/r8/"
    ]
   }
  ],
@@ -1179,7 +1200,11 @@
      "https://www.pref.ibaraki.jp/somu/hodo/hodo/pressrelease/hodohappyoushiryou/2203/2611top.html",
      "https://www.iis-net.or.jp/page?kind=challenge_kikin",
      "https://www.pref.ibaraki.jp/soshiki/shokorodo/chusho/",
-     "https://www.pref.ibaraki.jp/shokorodo/chusho/keiei/zigyousyoukei/keieikaizen.html"
+     "https://www.pref.ibaraki.jp/shokorodo/chusho/keiei/zigyousyoukei/keieikaizen.html",
+     "https://www.pref.ibaraki.jp/soshiki/shokorodo/index.html",
+     "https://www.pref.ibaraki.jp/shokorodo/chusho/keiei/kakakutenka/support-hojyokin.html",
+     "https://www.pref.ibaraki.jp/shokorodo/chusho/keiei/tokubetukouatushien.html",
+     "https://www.pref.ibaraki.jp/shokorodo/sansei/content/top.html"
     ]
    },
    {
@@ -1208,7 +1233,8 @@
      "https://www.city.hitachi.lg.jp/koyotaga/1010320/1010371/1010374.html",
      "https://www.city.hitachi.lg.jp/sangyo_business/shien_hojo_josei/1003000/1020317.html",
      "https://www.city.hitachi.lg.jp/sangyo_business/shien_hojo_josei/1003000/1005707.html",
-     "https://www.city.hitachi.lg.jp/sangyo_business/shien_hojo_josei/1003000/1019299.html"
+     "https://www.city.hitachi.lg.jp/sangyo_business/shien_hojo_josei/1003000/1019299.html",
+     "https://www.city.hitachi.lg.jp/sangyo_business/shien_hojo_josei/1003000/1003016.html"
     ]
    },
    {
@@ -1229,7 +1255,10 @@
      "https://www.city.tsukuba.lg.jp/soshikikarasagasu/keizaibusangyoshinkoka/gyomuannai/3/3/16867.html",
      "https://www.city.tsukuba.lg.jp/jigyosha/oshirase/21729.html",
      "https://www.city.tsukuba.lg.jp/shisei/oshirase/index.html",
-     "https://www.city.tsukuba.lg.jp/jigyosha/shigoto/1005138/1005142.html"
+     "https://www.city.tsukuba.lg.jp/jigyosha/shigoto/1005138/1005142.html",
+     "https://www.city.tsukuba.lg.jp/jigyosha/shigoto/sangyo/1011810/1018201.html",
+     "https://www.city.tsukuba.lg.jp/jigyosha/shigoto/sangyo/1011810/1011811.html",
+     "https://www.city.tsukuba.lg.jp/jigyosha/shigoto/sangyo/1011810/1011814.html"
     ]
    },
    {
